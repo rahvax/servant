@@ -2,8 +2,8 @@
  * Servant, um bom simples de moderação
  * Nosso foco é entregar recursos e comandos personalizados, e isso reflete ao nosso código.
  *
- * Nosso servidor: /aqNVrABPeW
- * Por: Aeternus team
+ * Nosso servidor: 
+ * Por: Alfheim
  */
 import "reflect-metadata";
 import "dotenv/config";
