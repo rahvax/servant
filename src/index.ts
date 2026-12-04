@@ -2,7 +2,7 @@
  * Servant, um bom simples de moderação
  * Nosso foco é entregar recursos e comandos personalizados, e isso reflete ao nosso código.
  *
- * Nosso servidor: 
+ * Nosso servidor: .gg/PuczGCpv4E
  * Por: Alfheim
  */
 import "reflect-metadata";
