@@ -37,7 +37,7 @@ export default class EmbedCommand {
     }
 
     @ModalComponent()
-    async awesomeForm (interaction: ModalSubmitInteraction): Promise<void> {
+    async sendEmbed (interaction: ModalSubmitInteraction): Promise<void> {
 	const [inputTitle, inputText] = ["ModalTitle", "ModalText"].map((id) =>
 	    interaction.fields.getTextInputValue(id));
 
