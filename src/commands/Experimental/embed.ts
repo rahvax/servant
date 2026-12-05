@@ -40,11 +40,11 @@ export default class EmbedCommand {
     async sendEmbed (interaction: ModalSubmitInteraction): Promise<void> {
 	const [inputTitle, inputText] = ["ModalTitle", "ModalText"].map((id) =>
 	    interaction.fields.getTextInputValue(id));
-
 	const embed = new EmbedBuilder()
 	    .setTitle(`${inputTitle}`)
 	    .setDescription(`${inputText}`);
 	const channel = interaction.channel;
+
 	if (channel?.isSendable()){
 	    await channel.send({embeds: [embed]});
 	    interaction.deferUpdate();
