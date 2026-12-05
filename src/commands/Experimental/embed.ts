@@ -2,7 +2,7 @@ import { Discord, ModalComponent, Slash } from "discordx";
 import { Category } from "@discordx/utilities";
 import { CommandInteraction, ModalBuilder, LabelBuilder,
     TextInputBuilder, TextInputStyle, 
-    ModalSubmitInteraction} from "discord.js";
+    ModalSubmitInteraction, EmbedBuilder} from "discord.js";
 
 @Discord()
 @Category("Experimental")
@@ -41,7 +41,10 @@ export default class EmbedCommand {
 	const [inputTitle, inputText] = ["ModalTitle", "ModalText"].map((id) =>
 	    interaction.fields.getTextInputValue(id));
 
-	await interaction.reply(`# ${inputTitle} \n ${inputText}`);
+	const embed = new EmbedBuilder()
+	    .setTitle(`${inputTitle}`)
+	    .setDescription(`${inputText}`);
+	await interaction.reply({embeds: [embed]});
 	return;
     }
 }
