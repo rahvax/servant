@@ -1,0 +1,47 @@
+import { Discord, ModalComponent, Slash } from "discordx";
+import { Category } from "@discordx/utilities";
+import { CommandInteraction, ModalBuilder, LabelBuilder,
+    TextInputBuilder, TextInputStyle, 
+    ModalSubmitInteraction} from "discord.js";
+
+@Discord()
+@Category("Experimental")
+export default class EmbedCommand {
+    @Slash({
+        name: "embed",
+        description: "criar uma mensagem por embed para ser enviada.",
+    })
+    async embed(interaction: CommandInteraction): Promise<void> {
+        const modal = new ModalBuilder()
+	    .setTitle("Enviar Embed")
+	    .setCustomId("sendEmbed");
+	const embedTitle = new LabelBuilder()
+	    .setLabel("Titulo")
+	    .setTextInputComponent(
+		new TextInputBuilder()
+		    .setCustomId("ModalTitle")
+		    .setStyle(TextInputStyle.Short)
+		    .setRequired(false)
+	    );
+	const embedText = new LabelBuilder()
+	    .setLabel("Texto")
+	    .setTextInputComponent(
+		new TextInputBuilder()
+		    .setCustomId("ModalText")
+		    .setStyle(TextInputStyle.Paragraph)
+		    .setRequired(true)
+	    );
+
+	modal.addLabelComponents(embedTitle, embedText);
+	interaction.showModal(modal);
+    }
+
+    @ModalComponent()
+    async awesomeForm (interaction: ModalSubmitInteraction): Promise<void> {
+	const [inputTitle, inputText] = ["ModalTitle", "ModalText"].map((id) =>
+	    interaction.fields.getTextInputValue(id));
+
+	await interaction.reply(`# ${inputTitle} \n ${inputText}`);
+	return;
+    }
+}
