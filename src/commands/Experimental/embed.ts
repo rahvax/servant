@@ -44,7 +44,12 @@ export default class EmbedCommand {
 	const embed = new EmbedBuilder()
 	    .setTitle(`${inputTitle}`)
 	    .setDescription(`${inputText}`);
-	await interaction.reply({embeds: [embed]});
-	return;
+	const channel = interaction.channel;
+	if (channel?.isSendable()){
+	    await channel.send({embeds: [embed]});
+	    interaction.deferUpdate();
+	    return;
+	}
+	interaction.reply({embeds: [embed]});
     }
 }
