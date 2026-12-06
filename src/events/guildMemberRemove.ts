@@ -5,7 +5,7 @@ import { Events } from "discord.js";
 export default class GuildMemberRemove {
     @On({ event: Events.GuildMemberRemove })
     async onGuildMemberRemove([member]: ArgsOf<"guildMemberRemove">) {
-        const channel = member.guild.systemChannel;
-        await channel?.send(`${member} saiu do servidor.`);
+	//        const channel = member.guild.systemChannel;
+	//        await channel?.send(`${member} saiu do servidor.`);
     }
 }
