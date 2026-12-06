@@ -6,6 +6,7 @@ import { Category } from '@discordx/utilities';
 import { CommandInteraction } from 'discord.js';
 
 import { OwnerOnly } from '#guards';
+import { res } from '#utils';
 
 @Discord()
 @Category('Administrator')
@@ -16,7 +17,7 @@ export default class ShutdownCommand {
     })
     @Guard(OwnerOnly)
     async shutdown(interaction: CommandInteraction): Promise<void> {
-        await interaction.reply({ content: `Encerrando o bot.` });
+        await interaction.reply(res.orange('Encerrando o bot.'));
         await interaction.client.destroy().catch((err) => console.log(err));
     }
 }

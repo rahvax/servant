@@ -6,7 +6,8 @@
   "main": "dist/index.js",
   "imports": {
     "#env": "./dist/env.js",
-    "#guards": "./dist/guards/index.js"
+    "#guards": "./dist/guards/index.js",
+    "#utils": "./dist/utils/index.js"
   },
   "scripts": {
     "lint": "eslint \"src/**/*.ts\"",

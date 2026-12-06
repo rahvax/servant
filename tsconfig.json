@@ -10,7 +10,8 @@
     "experimentalDecorators": true,
     "paths": {
         "#guards": ["./src/guards/index.ts"],
-        "#env": ["./src/env.ts"]
+        "#env": ["./src/env.ts"],
+        "#utils": ["./src/utils/index.ts"]
     }
   },
   "include": ["src/**/*.ts"],

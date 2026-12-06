@@ -3,6 +3,7 @@ import { Category } from '@discordx/utilities';
 import { ApplicationCommandOptionType, type ChatInputCommandInteraction, type GuildMember } from 'discord.js';
 
 import { BanPerm } from '#guards';
+import { res } from '#utils';
 
 @Discord()
 @Category('Moderation')
@@ -34,20 +35,20 @@ export default class BanCommand {
         const { member } = interaction;
 
         if (!target.bannable) {
-            return interaction.reply('Não posso banir este membro.');
+            return interaction.reply(res.red('Não posso banir este membro.'));
         }
 
         if (member.roles.highest.comparePositionTo(target.roles.highest) <= 0) {
-            return interaction.reply('Você não pode banir este membro.');
+            return interaction.reply(res.red('Você não pode banir este membro.'));
         }
 
         try {
             await target.ban({ reason: `${member.user.username} | ${reason}` });
         } catch (error) {
             console.error(error);
-            return interaction.reply(`Não foi possível banir ${target}.`);
+            return interaction.reply(res.red(`Não foi possível banir ${target}.`));
         }
 
-        await interaction.reply(`Banido ${target} por *${reason}*.`);
+        await interaction.reply(res.green(`Banido ${target} por *${reason}*.`));
     }
 }
