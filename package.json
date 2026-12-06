@@ -19,7 +19,8 @@
     "build:start:nodb": "npm run build ; npm run start",
     "build:clean": "rimraf dist/",
     "build:compile": "tsc",
-    "dev": "tsx --env-file .env src/index.ts"
+    "dev": "tsx --env-file .env src/index.ts",
+    "prepare": "husky"
   },
   "keywords": [
     "bot",
@@ -33,6 +34,7 @@
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "eslint-config-prettier": "^10.1.9",
+    "husky": "^9.1.7",
     "prettier": "^3.10.2",
     "rimraf": "^6.1.4",
     "typescript-eslint": "^8.74.0"
