@@ -38,10 +38,6 @@ export default class KickCommand {
             return interaction.reply(res.red('Não posso expulsar este membro.'));
         }
 
-        if (member.roles.highest.comparePositionTo(target.roles.highest) <= 0) {
-            return interaction.reply(res.red('Você não pode expulsar este membro.'));
-        }
-
         try {
             await target.kick(`${member.user.username} | ${reason}`);
         } catch (error) {

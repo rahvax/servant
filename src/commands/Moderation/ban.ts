@@ -38,10 +38,6 @@ export default class BanCommand {
             return interaction.reply(res.red('Não posso banir este membro.'));
         }
 
-        if (member.roles.highest.comparePositionTo(target.roles.highest) <= 0) {
-            return interaction.reply(res.red('Você não pode banir este membro.'));
-        }
-
         try {
             await target.ban({ reason: `${member.user.username} | ${reason}` });
         } catch (error) {
