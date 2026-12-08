@@ -9,7 +9,6 @@ import { res } from '#utils';
 @Category('Moderation')
 export default class BanCommand {
     @Slash({
-        name: 'ban',
         description: 'banir um membro do servidor.',
         dmPermission: false
     })

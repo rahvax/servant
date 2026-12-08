@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { Discord, ModalComponent, Slash } from 'discordx';
 import { Category } from '@discordx/utilities';
-import { TextInputStyle, type CommandInteraction, type ModalSubmitInteraction } from 'discord.js';
+import { TextInputStyle, type ChatInputCommandInteraction, type ModalSubmitInteraction } from 'discord.js';
 
 import { createEmbed, createLabel, createModal, createTextInput, res } from '#utils';
 
@@ -15,11 +15,8 @@ const schema = z
 @Discord()
 @Category('Experimental')
 export default class EmbedCommand {
-    @Slash({
-        name: 'embed',
-        description: 'criar uma mensagem por embed para ser enviada.'
-    })
-    async embed(interaction: CommandInteraction) {
+    @Slash({ description: 'criar uma mensagem por embed para ser enviada.' })
+    async embed(interaction: ChatInputCommandInteraction) {
         await interaction.showModal(
             createModal({
                 customId: 'sendEmbed',
@@ -27,18 +24,11 @@ export default class EmbedCommand {
                 labels: [
                     createLabel({
                         label: 'Titulo',
-                        input: createTextInput({
-                            customId: 'title',
-                            required: false
-                        })
+                        input: createTextInput({ customId: 'title' })
                     }),
                     createLabel({
                         label: 'Descrição',
-                        input: createTextInput({
-                            customId: 'description',
-                            style: TextInputStyle.Paragraph,
-                            required: false
-                        })
+                        input: createTextInput({ customId: 'description', style: TextInputStyle.Paragraph })
                     })
                 ]
             })

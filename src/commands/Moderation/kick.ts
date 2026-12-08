@@ -9,7 +9,6 @@ import { res } from '#utils';
 @Category('Moderation')
 export default class KickCommand {
     @Slash({
-        name: 'kick',
         description: 'expulsar um membro do servidor.',
         dmPermission: false
     })
