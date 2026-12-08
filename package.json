@@ -34,10 +34,13 @@
     "@eslint/js": "^10.0.1",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "husky": "^9.1.7",
     "prettier": "^3.10.2",
     "rimraf": "^6.1.4",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
   },
   "dependencies": {
@@ -47,13 +50,11 @@
     "@discordx/utilities": "^8.0.0",
     "discord.js": "^14.28.1",
     "discordx": "^11.13.3",
-    "eslint": "^10.16.0",
     "reflect-metadata": "^0.2.2",
-    "tsx": "^4.23.15",
     "tsyringe": "^4.10.0",
     "zod": "^4.6.7"
   },
   "allowScripts": {
-    "tsx@4.23.15": true
+    "esbuild@0.28.2": true
   }
 }
