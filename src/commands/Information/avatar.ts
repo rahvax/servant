@@ -1,16 +1,18 @@
 import { Discord, Slash, SlashOption } from 'discordx';
 import { Category } from '@discordx/utilities';
-import { APIInteractionGuildMember, ApplicationCommandOptionType, CommandInteraction, GuildMember } from 'discord.js';
+import {
+    ApplicationCommandOptionType,
+    GuildMember,
+    type APIInteractionGuildMember,
+    type ChatInputCommandInteraction
+} from 'discord.js';
 
 import { brBuilder } from '#utils';
 
 @Discord()
 @Category('Information')
 export default class AvatarCommand {
-    @Slash({
-        name: 'avatar',
-        description: 'Exibir o avatar de alguém'
-    })
+    @Slash({ description: 'Exibir o avatar de alguém' })
     async avatar(
         @SlashOption({
             name: 'member',
@@ -19,7 +21,7 @@ export default class AvatarCommand {
             type: ApplicationCommandOptionType.Mentionable
         })
         member: GuildMember | APIInteractionGuildMember | undefined,
-        interaction: CommandInteraction
+        interaction: ChatInputCommandInteraction
     ): Promise<void> {
         member ??= await interaction.guild?.members.fetch(interaction?.user.id);
         if (member instanceof GuildMember) {

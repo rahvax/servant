@@ -1,12 +1,12 @@
 /*
  Permissão para banir alguém
 */
-import { CommandInteraction, PermissionFlagsBits } from 'discord.js';
+import { PermissionFlagsBits, type ChatInputCommandInteraction } from 'discord.js';
 import type { GuardFunction } from 'discordx';
 
 import { res } from '#utils';
 
-export const BanPerm: GuardFunction<CommandInteraction> = async (interaction, _client, next) => {
+export const BanPerm: GuardFunction<ChatInputCommandInteraction> = async (interaction, _client, next) => {
     if (
         !interaction.memberPermissions?.has(PermissionFlagsBits.BanMembers) &&
         !interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)
@@ -17,7 +17,7 @@ export const BanPerm: GuardFunction<CommandInteraction> = async (interaction, _c
     await next();
 };
 
-export const KickPerm: GuardFunction<CommandInteraction> = async (interaction, _client, next) => {
+export const KickPerm: GuardFunction<ChatInputCommandInteraction> = async (interaction, _client, next) => {
     if (
         !interaction.memberPermissions?.has(PermissionFlagsBits.KickMembers) &&
         !interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)
@@ -28,7 +28,7 @@ export const KickPerm: GuardFunction<CommandInteraction> = async (interaction, _
     await next();
 };
 
-export const TimeoutPerm: GuardFunction<CommandInteraction> = async (interaction, _client, next) => {
+export const TimeoutPerm: GuardFunction<ChatInputCommandInteraction> = async (interaction, _client, next) => {
     if (
         !interaction.memberPermissions?.has(PermissionFlagsBits.ModerateMembers) &&
         !interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)

@@ -2,7 +2,7 @@
  * Servant, um bot simples de moderação
  * Nosso foco é entregar recursos e comandos personalizados, e isso reflete ao nosso código.
  *
- * Nosso servidor: .gg/PuczGCpv4E
+ * Nosso servidor: .gg/alfh
  * Por: Alfheim
  */
 import 'reflect-metadata';

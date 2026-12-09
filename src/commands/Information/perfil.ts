@@ -1,39 +1,40 @@
 import { Discord, Slash, SlashOption } from 'discordx';
 import { Category } from '@discordx/utilities';
-import { APIInteractionGuildMember, ApplicationCommandOptionType, CommandInteraction, GuildMember } from 'discord.js';
-
+import {
+    ApplicationCommandOptionType,
+    type ChatInputCommandInteraction,
+    type GuildMember,
+    type User
+} from 'discord.js';
 import { brBuilder } from '#utils';
 
 @Discord()
 @Category('Information')
 export default class InfoCommand {
-    @Slash({
-        name: 'perfil',
-        description: 'exibir informações de um usuário'
-    })
-    async information(
+    @Slash({ description: 'exibir informações de um usuário' })
+    async perfil(
         @SlashOption({
-            name: 'member',
+            name: 'user',
             description: 'alvo para ver o comando',
             required: false,
-            type: ApplicationCommandOptionType.Mentionable
+            type: ApplicationCommandOptionType.User
         })
-        member: GuildMember | APIInteractionGuildMember | undefined,
-        interaction: CommandInteraction
-    ): Promise<void> {
-        member ??= await interaction.guild?.members.fetch(interaction?.user.id);
-        if (member instanceof GuildMember) {
-            interaction.reply(
-                brBuilder(
-                    `### Informações de ${member.user.username}`,
-                    `\`ID\`: ${member?.id}`,
-                    '',
-                    '`Entrou em`:',
-                    member?.joinedAt?.toLocaleDateString('pt-br') ?? '',
-                    '`Criou em`:',
-                    member?.user.createdAt.toLocaleDateString('pt-br')
-                )
-            );
-        }
+        target: User | GuildMember | undefined,
+        interaction: ChatInputCommandInteraction
+    ) {
+        const { id } = target ?? interaction.user;
+        const { joinedAt, user } = await interaction.guild!.members.fetch(id);
+
+        await interaction.reply(
+            brBuilder(
+                `### Informações de ${user.username}`,
+                `\`ID\`: ${id}`,
+                '',
+                '`Entrou em`:',
+                joinedAt!.toLocaleDateString('pt-br'),
+                '`Criou em`:',
+                user.createdAt.toLocaleDateString('pt-br')
+            )
+        );
     }
 }
