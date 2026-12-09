@@ -7,9 +7,9 @@ import { createEmbed, createLabel, createModal, createTextInput, res } from '#ut
 
 const schema = z
     .object({
-        title: z.string().trim().max(256, 'O título passou de 256 caracteres.'),
-        description: z.string().trim().max(4096, 'A descrição passou de 4096 caracteres.'),
-        color: z.string()
+        title: z.string().trim().max(256, 'O título passou dos 256 caracteres.'),
+        description: z.string().trim().max(4096, 'A descrição passou dos 4096 caracteres.'),
+        color: z.string().trim().max(11, 'O hexadecimal passou dos 11 caracteres máximos.')
     })
     .refine(({ title, description }) => title || description, { message: 'Preencha o título ou a descrição.' });
 
@@ -65,7 +65,7 @@ export default class EmbedCommand {
 
         if (hexColor && !/^[\da-f]{6}$/i.test(hexColor)) {
             await interaction.reply(
-                res.red('A cor deve estar em hexadecimal, por exemplo #5865F2.', { ephemeral: true })
+                res.red('A cor deve estar em hexadecimal, por exemplo #5865F2 ou 5865F2.', { ephemeral: true })
             );
             return;
         }
