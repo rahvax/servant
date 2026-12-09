@@ -1,55 +1,67 @@
-import { Discord, ModalComponent, Slash } from "discordx";
-import { Category } from "@discordx/utilities";
-import { CommandInteraction, ModalBuilder, LabelBuilder,
-    TextInputBuilder, TextInputStyle, 
-    ModalSubmitInteraction, EmbedBuilder} from "discord.js";
+import { z } from 'zod';
+import { Discord, ModalComponent, Slash } from 'discordx';
+import { Category } from '@discordx/utilities';
+import { TextInputStyle, type ChatInputCommandInteraction, type ModalSubmitInteraction } from 'discord.js';
+
+import { createEmbed, createLabel, createModal, createTextInput, res } from '#utils';
+
+const schema = z
+    .object({
+        title: z.string().trim().max(256, 'O título passou de 256 caracteres.'),
+        description: z.string().trim().max(4096, 'A descrição passou de 4096 caracteres.')
+    })
+    .refine(({ title, description }) => title || description, { message: 'Preencha o título ou a descrição.' });
 
 @Discord()
-@Category("Experimental")
+@Category('Experimental')
 export default class EmbedCommand {
-    @Slash({
-        name: "embed",
-        description: "criar uma mensagem por embed para ser enviada.",
-    })
-    async embed(interaction: CommandInteraction): Promise<void> {
-        const modal = new ModalBuilder()
-	    .setTitle("Enviar Embed")
-	    .setCustomId("sendEmbed");
-	const embedTitle = new LabelBuilder()
-	    .setLabel("Titulo")
-	    .setTextInputComponent(
-		new TextInputBuilder()
-		    .setCustomId("ModalTitle")
-		    .setStyle(TextInputStyle.Short)
-		    .setRequired(false)
-	    );
-	const embedText = new LabelBuilder()
-	    .setLabel("Texto")
-	    .setTextInputComponent(
-		new TextInputBuilder()
-		    .setCustomId("ModalText")
-		    .setStyle(TextInputStyle.Paragraph)
-		    .setRequired(true)
-	    );
-
-	modal.addLabelComponents(embedTitle, embedText);
-	interaction.showModal(modal);
+    @Slash({ description: 'criar uma mensagem por embed para ser enviada.' })
+    async embed(interaction: ChatInputCommandInteraction) {
+        await interaction.showModal(
+            createModal({
+                customId: 'sendEmbed',
+                title: 'Enviar Embed',
+                labels: [
+                    createLabel({
+                        label: 'Titulo',
+                        input: createTextInput({ customId: 'title' })
+                    }),
+                    createLabel({
+                        label: 'Descrição',
+                        input: createTextInput({ customId: 'description', style: TextInputStyle.Paragraph })
+                    })
+                ]
+            })
+        );
     }
 
     @ModalComponent()
-    async sendEmbed (interaction: ModalSubmitInteraction): Promise<void> {
-	const [inputTitle, inputText] = ["ModalTitle", "ModalText"].map((id) =>
-	    interaction.fields.getTextInputValue(id));
-	const embed = new EmbedBuilder()
-	    .setTitle(`${inputTitle}`)
-	    .setDescription(`${inputText}`);
-	const channel = interaction.channel;
+    async sendEmbed(interaction: ModalSubmitInteraction) {
+        const { fields, channel } = interaction;
 
-	if (channel?.isSendable()){
-	    await channel.send({embeds: [embed]});
-	    interaction.deferUpdate();
-	    return;
-	}
-	interaction.reply({embeds: [embed]});
+        const { success, data, error } = schema.safeParse({
+            title: fields.getTextInputValue('title'),
+            description: fields.getTextInputValue('description')
+        });
+
+        if (!success) {
+            await interaction.reply(res.red(error.issues[0].message, { ephemeral: true }));
+            return;
+        }
+
+        const { title, description } = data;
+
+        const embed = createEmbed({
+            title: title || undefined,
+            description: description || undefined
+        });
+
+        if (channel?.isSendable()) {
+            await channel.send({ embeds: [embed] });
+            await interaction.deferUpdate();
+            return;
+        }
+
+        await interaction.reply({ embeds: [embed] });
     }
 }

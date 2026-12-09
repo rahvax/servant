@@ -1,21 +1,12 @@
-/*
-  Limitar comandos aos donos do bot,
-  na lista de IDS no OWNER_ID do .env
-*/
-import type { CommandInteraction } from "discord.js";
-import type { GuardFunction } from "discordx";
+import type { ChatInputCommandInteraction } from 'discord.js';
+import type { GuardFunction } from 'discordx';
 
-export const OwnerOnly: GuardFunction<CommandInteraction> = async (
-    interaction,
-    client,
-    next,
-) => {
-    const ownerIds = process.env.OWNER_ID?.split(",") ?? [];
+import { env } from '#env';
+import { res } from '#utils';
 
-    if (!ownerIds.includes(interaction.user.id)) {
-        await interaction.reply({
-            content: "Apenas o dono do bot pode usar este comando.",
-        });
+export const OwnerOnly: GuardFunction<ChatInputCommandInteraction> = async (interaction, _client, next) => {
+    if (!env.OWNERS_ID.includes(interaction.user.id)) {
+        await interaction.reply(res.red('Apenas o dono do bot pode usar este comando.'));
         return;
     }
 
