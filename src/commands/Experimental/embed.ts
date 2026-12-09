@@ -63,6 +63,8 @@ export default class EmbedCommand {
         const rawColor = color.trim();
         const hexColor = rawColor.replace(/^(#|0x)/i, '');
 
+        /* Da para adaptar aqui com ColorResolvable e/ou outros recursos da API -
+	   mas como eu não sei usar, e só queria a gambiarra regex, deixo para meu mano Piod. */
         if (hexColor && !/^[\da-f]{6}$/i.test(hexColor)) {
             await interaction.reply(
                 res.red('A cor deve estar em hexadecimal, por exemplo #5865F2 ou 5865F2.', { ephemeral: true })
