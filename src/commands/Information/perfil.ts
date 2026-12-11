@@ -1,21 +1,21 @@
-import { Discord, Slash, SlashOption } from 'discordx';
-import { Category } from '@discordx/utilities';
+import { Discord, Slash, SlashOption } from "discordx";
+import { Category } from "@discordx/utilities";
 import {
     ApplicationCommandOptionType,
     type ChatInputCommandInteraction,
     type GuildMember,
     type User
-} from 'discord.js';
-import { brBuilder } from '#utils';
+} from "discord.js";
+import { brBuilder } from "#utils";
 
 @Discord()
-@Category('Information')
+@Category("Information")
 export default class InfoCommand {
-    @Slash({ description: 'exibir informações de um usuário' })
+    @Slash({ description: "exibir informações de um usuário" })
     async perfil(
         @SlashOption({
-            name: 'user',
-            description: 'alvo para ver o comando',
+            name: "user",
+            description: "alvo para ver o comando",
             required: false,
             type: ApplicationCommandOptionType.User
         })
@@ -29,11 +29,11 @@ export default class InfoCommand {
             brBuilder(
                 `### Informações de ${user.username}`,
                 `\`ID\`: ${id}`,
-                '',
-                '`Entrou em`:',
-                joinedAt!.toLocaleDateString('pt-br'),
-                '`Criou em`:',
-                user.createdAt.toLocaleDateString('pt-br')
+                "",
+                "`Entrou em`:",
+                joinedAt!.toLocaleDateString("pt-br"),
+                "`Criou em`:",
+                user.createdAt.toLocaleDateString("pt-br")
             )
         );
     }

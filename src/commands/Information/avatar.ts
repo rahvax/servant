@@ -1,22 +1,22 @@
-import { Discord, Slash, SlashOption } from 'discordx';
-import { Category } from '@discordx/utilities';
+import { Discord, Slash, SlashOption } from "discordx";
+import { Category } from "@discordx/utilities";
 import {
     ApplicationCommandOptionType,
     GuildMember,
     type APIInteractionGuildMember,
     type ChatInputCommandInteraction
-} from 'discord.js';
+} from "discord.js";
 
-import { brBuilder } from '#utils';
+import { brBuilder } from "#utils";
 
 @Discord()
-@Category('Information')
+@Category("Information")
 export default class AvatarCommand {
-    @Slash({ description: 'Exibir o avatar de alguém' })
+    @Slash({ description: "Exibir o avatar de alguém" })
     async avatar(
         @SlashOption({
-            name: 'member',
-            description: 'alvo para ver o avatar',
+            name: "member",
+            description: "alvo para ver o avatar",
             required: false,
             type: ApplicationCommandOptionType.Mentionable
         })

@@ -1,5 +1,5 @@
-import { Discord, On } from 'discordx';
-import { Events } from 'discord.js';
+import { Discord, On } from "discordx";
+import { Events } from "discord.js";
 
 @Discord()
 export default class GuildMemberRemove {

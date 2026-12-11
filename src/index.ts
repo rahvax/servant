@@ -5,13 +5,13 @@
  * Nosso servidor: .gg/alfh
  * Por: Alfheim
  */
-import 'reflect-metadata';
-import { container } from 'tsyringe';
-import { Client, DIService, tsyringeDependencyRegistryEngine } from 'discordx';
-import { importx, dirname } from '@discordx/importer';
-import { GatewayIntentBits } from 'discord.js';
+import "reflect-metadata";
+import { container } from "tsyringe";
+import { Client, DIService, tsyringeDependencyRegistryEngine } from "discordx";
+import { importx, dirname } from "@discordx/importer";
+import { GatewayIntentBits } from "discord.js";
 
-import { env } from '#env';
+import { env } from "#env";
 
 DIService.engine = tsyringeDependencyRegistryEngine.setInjector(container);
 

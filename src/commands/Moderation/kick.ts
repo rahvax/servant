@@ -1,40 +1,40 @@
-import { Discord, Slash, SlashOption, Guard } from 'discordx';
-import { Category } from '@discordx/utilities';
-import { ApplicationCommandOptionType, type ChatInputCommandInteraction, type GuildMember } from 'discord.js';
+import { Discord, Slash, SlashOption, Guard } from "discordx";
+import { Category } from "@discordx/utilities";
+import { ApplicationCommandOptionType, type ChatInputCommandInteraction, type GuildMember } from "discord.js";
 
-import { KickPerm } from '#guards';
-import { res } from '#utils';
+import { KickPerm } from "#guards";
+import { res } from "#utils";
 
 @Discord()
-@Category('Moderation')
+@Category("Moderation")
 export default class KickCommand {
     @Slash({
-        description: 'expulsar um membro do servidor.',
+        description: "expulsar um membro do servidor.",
         dmPermission: false
     })
     @Guard(KickPerm)
     async kick(
         @SlashOption({
-            name: 'alvo',
-            description: 'membro para expulsar',
+            name: "alvo",
+            description: "membro para expulsar",
             required: true,
             type: ApplicationCommandOptionType.User
         })
         target: GuildMember,
 
         @SlashOption({
-            name: 'reason',
-            description: 'motivo para a expulsão',
+            name: "reason",
+            description: "motivo para a expulsão",
             type: ApplicationCommandOptionType.String
         })
-        reason = 'Sem motivo',
+        reason = "Sem motivo",
 
-        interaction: ChatInputCommandInteraction<'cached'>
+        interaction: ChatInputCommandInteraction<"cached">
     ) {
         const { member } = interaction;
 
         if (!target.kickable) {
-            return interaction.reply(res.red('Não posso expulsar este membro.'));
+            return interaction.reply(res.red("Não posso expulsar este membro."));
         }
 
         try {

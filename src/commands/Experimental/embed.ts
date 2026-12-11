@@ -1,43 +1,43 @@
-import { z } from 'zod';
-import { Discord, ModalComponent, Slash } from 'discordx';
-import { Category } from '@discordx/utilities';
-import { TextInputStyle, type ChatInputCommandInteraction, type ModalSubmitInteraction } from 'discord.js';
+import { z } from "zod";
+import { Discord, ModalComponent, Slash } from "discordx";
+import { Category } from "@discordx/utilities";
+import { TextInputStyle, type ChatInputCommandInteraction, type ModalSubmitInteraction } from "discord.js";
 
-import { createEmbed, createLabel, createModal, createTextInput, res } from '#utils';
+import { createEmbed, createLabel, createModal, createTextInput, res } from "#utils";
 
 const schema = z
     .object({
-        title: z.string().trim().max(256, 'O título passou dos 256 caracteres.'),
-        description: z.string().trim().max(4096, 'A descrição passou dos 4096 caracteres.'),
-        color: z.string().trim().max(11, 'O hexadecimal passou dos 11 caracteres máximos.')
+        title: z.string().trim().max(256, "O título passou dos 256 caracteres."),
+        description: z.string().trim().max(4096, "A descrição passou dos 4096 caracteres."),
+        color: z.string().trim().max(11, "O hexadecimal passou dos 11 caracteres máximos.")
     })
-    .refine(({ title, description }) => title || description, { message: 'Preencha o título ou a descrição.' });
+    .refine(({ title, description }) => title || description, { message: "Preencha o título ou a descrição." });
 
 @Discord()
-@Category('Experimental')
+@Category("Experimental")
 export default class EmbedCommand {
-    @Slash({ description: 'criar uma mensagem por embed para ser enviada.' })
+    @Slash({ description: "criar uma mensagem por embed para ser enviada." })
     async embed(interaction: ChatInputCommandInteraction) {
         await interaction.showModal(
             createModal({
-                customId: 'sendEmbed',
-                title: 'Enviar Embed',
+                customId: "sendEmbed",
+                title: "Enviar Embed",
                 labels: [
                     createLabel({
-                        label: 'Titulo',
-                        input: createTextInput({ customId: 'title' })
+                        label: "Titulo",
+                        input: createTextInput({ customId: "title" })
                     }),
                     createLabel({
-                        label: 'Descrição',
+                        label: "Descrição",
                         input: createTextInput({
-                            customId: 'description',
+                            customId: "description",
                             style: TextInputStyle.Paragraph,
                             required: true
                         })
                     }),
                     createLabel({
-                        label: 'Cor',
-                        input: createTextInput({ customId: 'color', style: TextInputStyle.Short })
+                        label: "Cor",
+                        input: createTextInput({ customId: "color", style: TextInputStyle.Short })
                     })
                 ]
             })
@@ -49,9 +49,9 @@ export default class EmbedCommand {
         const { fields, channel } = interaction;
 
         const { success, data, error } = schema.safeParse({
-            title: fields.getTextInputValue('title'),
-            description: fields.getTextInputValue('description'),
-            color: fields.getTextInputValue('color')
+            title: fields.getTextInputValue("title"),
+            description: fields.getTextInputValue("description"),
+            color: fields.getTextInputValue("color")
         });
 
         if (!success) {
@@ -61,13 +61,13 @@ export default class EmbedCommand {
 
         const { title, description, color } = data;
         const rawColor = color.trim();
-        const hexColor = rawColor.replace(/^(#|0x)/i, '');
+        const hexColor = rawColor.replace(/^(#|0x)/i, "");
 
         /* Da para adaptar aqui com ColorResolvable e/ou outros recursos da API -
 	   mas como eu não sei usar, e só queria a gambiarra regex, deixo para meu mano Piod. */
         if (hexColor && !/^[\da-f]{6}$/i.test(hexColor)) {
             await interaction.reply(
-                res.red('A cor deve estar em hexadecimal, por exemplo #5865F2 ou 5865F2.', { ephemeral: true })
+                res.red("A cor deve estar em hexadecimal, por exemplo #5865F2 ou 5865F2.", { ephemeral: true })
             );
             return;
         }

@@ -16,14 +16,14 @@ import {
     type MessageActionRowComponentBuilder,
     type ModalComponentData,
     type TextInputComponentData
-} from 'discord.js';
+} from "discord.js";
 
 export function brBuilder(...frags: string[]) {
-    return frags.join('\n');
+    return frags.join("\n");
 }
 
 type ContainerComponents =
-    | Exclude<ContainerBuilder['components'][number], ActionRowBuilder>
+    | Exclude<ContainerBuilder["components"][number], ActionRowBuilder>
     | ActionRowBuilder<MessageActionRowComponentBuilder>;
 
 interface ContainerProps {
@@ -46,7 +46,7 @@ export function createTextDisplay(content: string) {
     return new TextDisplayBuilder({ content });
 }
 
-interface TextInputProps extends Partial<Omit<TextInputComponentData, 'type' | 'id'>> {
+interface TextInputProps extends Partial<Omit<TextInputComponentData, "type" | "id">> {
     customId: string;
 }
 
@@ -56,7 +56,7 @@ export function createTextInput(props: TextInputProps) {
     return new TextInputBuilder({ ...rest, style, required });
 }
 
-interface LabelProps extends Pick<APILabelComponent, 'label' | 'description'> {
+interface LabelProps extends Pick<APILabelComponent, "label" | "description"> {
     input: JSONEncodable<APIComponentInLabel>;
 }
 
@@ -66,7 +66,7 @@ export function createLabel(props: LabelProps) {
     return new LabelBuilder({ ...rest, component: input.toJSON() });
 }
 
-interface ModalProps extends Omit<ModalComponentData, 'components'> {
+interface ModalProps extends Omit<ModalComponentData, "components"> {
     labels: LabelBuilder[];
 }
 
@@ -79,7 +79,7 @@ export function createModal(props: ModalProps) {
     });
 }
 
-type OmittedEmbedFields = 'image' | 'thumbnail' | 'type' | 'video' | 'provider';
+type OmittedEmbedFields = "image" | "thumbnail" | "type" | "video" | "provider";
 
 interface EmbedProps extends Omit<EmbedData, OmittedEmbedFields> {
     image?: string;
