@@ -33,6 +33,7 @@
         "build:clean": "rimraf dist/",
         "build:compile": "tsc",
         "dev": "tsx --env-file .env src/index.ts",
+        "watch": "tsx --env-file .env --watch ./src/",
         "prepare": "husky"
     },
     "devDependencies": {
