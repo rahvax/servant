@@ -1,6 +1,6 @@
 {
     "name": "servant",
-    "description": "Bot de moderação simples no Discord",
+    "description": "Bot de moderação e gestão focado no servidor da Alfheim",
     "homepage": "https://github.com/Alfhgp/servant",
     "license": "Apache-2.0",
     "keywords": [
