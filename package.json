@@ -1,60 +1,66 @@
 {
-  "name": "servant",
-  "version": "1.1.0",
-  "type": "module",
-  "description": "Bot de moderação simples no Discord",
-  "main": "dist/index.js",
-  "imports": {
-    "#env": "./dist/env.js",
-    "#guards": "./dist/guards/index.js",
-    "#utils": "./dist/utils/index.js"
-  },
-  "scripts": {
-    "lint": "eslint \"src/**/*.ts\"",
-    "lint:fix": "eslint \"src/**/*.ts\" --fix",
-    "prettier": "prettier \"src/**/*.ts\" --check",
-    "prettier:fix": "prettier \"src/**/*.ts\" --write",
-    "start": "node --env-file .env .",
-    "build": "npm run build:clean && npm run build:compile",
-    "build:start": "npm run build && npm run start",
-    "build:start:nodb": "npm run build ; npm run start",
-    "build:clean": "rimraf dist/",
-    "build:compile": "tsc",
-    "dev": "tsx --env-file .env src/index.ts",
-    "prepare": "husky"
-  },
-  "keywords": [
-    "bot",
-    "Moderation",
-    "Discord"
-  ],
-  "author": "Alfheim Bot",
-  "license": "Apache-2.0",
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "husky": "^9.1.7",
-    "prettier": "^3.10.2",
-    "rimraf": "^6.1.4",
-    "tsx": "^4.23.15",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
-  },
-  "dependencies": {
-    "@discordjs/builders": "^1.15.0",
-    "@discordjs/rest": "^2.6.3",
-    "@discordx/importer": "^1.3.3",
-    "@discordx/utilities": "^8.0.0",
-    "discord.js": "^14.28.1",
-    "discordx": "^11.13.3",
-    "reflect-metadata": "^0.2.2",
-    "tsyringe": "^4.10.0",
-    "zod": "^4.6.7"
-  },
-  "allowScripts": {
-    "esbuild@0.28.2": true
-  }
+    "name": "servant",
+    "description": "Bot de moderação e gestão focado no servidor da Alfheim",
+    "homepage": "https://github.com/Alfhgp/servant",
+    "license": "Apache-2.0",
+    "keywords": [
+        "bot",
+        "Moderation",
+        "Discord"
+    ],
+    "author": "Alfheim",
+    "version": "1.1.0",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Alfhgp/servant.git"
+    },
+    "type": "module",
+    "main": "dist/index.js",
+    "imports": {
+        "#env": "./dist/env.js",
+        "#guards": "./dist/guards/index.js",
+        "#utils": "./dist/utils/index.js"
+    },
+    "scripts": {
+        "lint": "eslint \"src/**/*.ts\"",
+        "lint:fix": "eslint \"src/**/*.ts\" --fix",
+        "prettier": "prettier \"src/**/*.ts\" --check",
+        "prettier:fix": "prettier \"src/**/*.ts\" --write",
+        "start": "node --env-file .env .",
+        "build": "npm run build:clean && npm run build:compile",
+        "build:start": "npm run build && npm run start",
+        "build:start:nodb": "npm run build ; npm run start",
+        "build:clean": "rimraf dist/",
+        "build:compile": "tsc",
+        "dev": "tsx --env-file .env src/index.ts",
+        "watch": "tsx --env-file .env --watch ./src/",
+        "prepare": "husky"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@typescript-eslint/eslint-plugin": "^8.74.0",
+        "@typescript-eslint/parser": "^8.74.0",
+        "eslint": "^10.16.0",
+        "eslint-config-prettier": "^10.1.9",
+        "husky": "^9.1.7",
+        "prettier": "^3.10.2",
+        "rimraf": "^6.1.4",
+        "tsx": "^4.23.15",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.74.0"
+    },
+    "dependencies": {
+        "@discordjs/builders": "^1.15.0",
+        "@discordjs/rest": "^2.6.3",
+        "@discordx/importer": "^1.3.3",
+        "@discordx/utilities": "^8.0.0",
+        "discord.js": "^14.28.1",
+        "discordx": "^11.13.3",
+        "reflect-metadata": "^0.2.2",
+        "tsyringe": "^4.10.0",
+        "zod": "^4.6.7"
+    },
+    "allowScripts": {
+        "esbuild@0.28.2": true
+    }
 }

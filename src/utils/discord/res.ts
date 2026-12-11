@@ -1,5 +1,5 @@
-import { Colors, MessageFlags, type InteractionReplyOptions } from 'discord.js';
-import { createContainer, createTextDisplay } from './builders.js';
+import { Colors, MessageFlags, type InteractionReplyOptions } from "discord.js";
+import { createContainer, createTextDisplay } from "./builders.js";
 
 interface ResOptions {
     ephemeral?: boolean;

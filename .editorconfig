@@ -6,4 +6,4 @@ indent_size = 4
 
 [*.json]
 charset = utf-8
-indent_size = 2
+indent_size = 4

@@ -1,2 +1,2 @@
-export * from './ownerOnly.js';
-export * from './punishPerm.js';
+export * from "./ownerOnly.js";
+export * from "./punishPerm.js";

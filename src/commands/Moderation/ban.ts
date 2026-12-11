@@ -1,40 +1,40 @@
-import { Discord, Slash, SlashOption, Guard } from 'discordx';
-import { Category } from '@discordx/utilities';
-import { ApplicationCommandOptionType, type ChatInputCommandInteraction, type GuildMember } from 'discord.js';
+import { Discord, Slash, SlashOption, Guard } from "discordx";
+import { Category } from "@discordx/utilities";
+import { ApplicationCommandOptionType, type ChatInputCommandInteraction, type GuildMember } from "discord.js";
 
-import { BanPerm } from '#guards';
-import { res } from '#utils';
+import { BanPerm } from "#guards";
+import { res } from "#utils";
 
 @Discord()
-@Category('Moderation')
+@Category("Moderation")
 export default class BanCommand {
     @Slash({
-        description: 'banir um membro do servidor.',
+        description: "banir um membro do servidor.",
         dmPermission: false
     })
     @Guard(BanPerm)
     async ban(
         @SlashOption({
-            name: 'alvo',
-            description: 'membro para banir',
+            name: "alvo",
+            description: "membro para banir",
             required: true,
             type: ApplicationCommandOptionType.User
         })
         target: GuildMember,
 
         @SlashOption({
-            name: 'reason',
-            description: 'motivo para o banimento',
+            name: "reason",
+            description: "motivo para o banimento",
             type: ApplicationCommandOptionType.String
         })
-        reason = 'Sem motivo',
+        reason = "Sem motivo",
 
-        interaction: ChatInputCommandInteraction<'cached'>
+        interaction: ChatInputCommandInteraction<"cached">
     ) {
         const { member } = interaction;
 
         if (!target.bannable) {
-            return interaction.reply(res.red('Não posso banir este membro.'));
+            return interaction.reply(res.red("Não posso banir este membro."));
         }
 
         try {
