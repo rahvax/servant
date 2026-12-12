@@ -1,9 +1,14 @@
 import { z } from "zod";
 import { Discord, ModalComponent, Slash } from "discordx";
 import { Category } from "@discordx/utilities";
-import { TextInputStyle, type ChatInputCommandInteraction, type ModalSubmitInteraction } from "discord.js";
+import {
+    EmbedBuilder,
+    TextInputStyle,
+    type ChatInputCommandInteraction,
+    type ModalSubmitInteraction
+} from "discord.js";
 
-import { createEmbed, createLabel, createModal, createTextInput, res } from "#utils";
+import { createLabel, createModal, createTextInput, res } from "#utils";
 
 const schema = z
     .object({
@@ -31,8 +36,7 @@ export default class EmbedCommand {
                         label: "Descrição",
                         input: createTextInput({
                             customId: "description",
-                            style: TextInputStyle.Paragraph,
-                            required: true
+                            style: TextInputStyle.Paragraph
                         })
                     }),
                     createLabel({
@@ -72,7 +76,7 @@ export default class EmbedCommand {
             return;
         }
 
-        const embed = createEmbed({
+        const embed = new EmbedBuilder({
             title: title || undefined,
             description: description || undefined,
             color: hexColor ? Number.parseInt(hexColor, 16) : undefined
