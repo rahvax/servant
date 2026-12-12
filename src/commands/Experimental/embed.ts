@@ -14,7 +14,11 @@ const schema = z
     .object({
         title: z.string().trim().max(256, "O título passou dos 256 caracteres."),
         description: z.string().trim().max(4096, "A descrição passou dos 4096 caracteres."),
-        color: z.string().trim().max(11, "O hexadecimal passou dos 11 caracteres máximos.")
+        color: z
+            .string()
+            .trim()
+            .regex(/^((#|0x)?[\da-f]{6})?$/i, "A cor deve estar em hexadecimal, por exemplo #5865F2 ou 5865F2.")
+            .transform((value) => (value ? Number.parseInt(value.replace("#", ""), 16) : undefined))
     })
     .refine(({ title, description }) => title || description, { message: "Preencha o título ou a descrição." });
 
@@ -29,7 +33,7 @@ export default class EmbedCommand {
                 title: "Enviar Embed",
                 labels: [
                     createLabel({
-                        label: "Titulo",
+                        label: "Título",
                         input: createTextInput({ customId: "title" })
                     }),
                     createLabel({
@@ -40,8 +44,8 @@ export default class EmbedCommand {
                         })
                     }),
                     createLabel({
-                        label: "Cor",
-                        input: createTextInput({ customId: "color", style: TextInputStyle.Short })
+                        label: "Cor (hexadecimal)",
+                        input: createTextInput({ customId: "color" })
                     })
                 ]
             })
@@ -64,22 +68,11 @@ export default class EmbedCommand {
         }
 
         const { title, description, color } = data;
-        const rawColor = color.trim();
-        const hexColor = rawColor.replace(/^(#|0x)/i, "");
-
-        /* Da para adaptar aqui com ColorResolvable e/ou outros recursos da API -
-	   mas como eu não sei usar, e só queria a gambiarra regex, deixo para meu mano Piod. */
-        if (hexColor && !/^[\da-f]{6}$/i.test(hexColor)) {
-            await interaction.reply(
-                res.red("A cor deve estar em hexadecimal, por exemplo #5865F2 ou 5865F2.", { ephemeral: true })
-            );
-            return;
-        }
 
         const embed = new EmbedBuilder({
             title: title || undefined,
             description: description || undefined,
-            color: hexColor ? Number.parseInt(hexColor, 16) : undefined
+            color
         });
 
         if (channel?.isSendable()) {
