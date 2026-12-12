@@ -1,19 +1,15 @@
 import {
     ContainerBuilder,
-    EmbedBuilder,
     LabelBuilder,
     ModalBuilder,
     resolveColor,
     TextDisplayBuilder,
     TextInputBuilder,
     TextInputStyle,
-    type ActionRowBuilder,
     type APIComponentInLabel,
     type APILabelComponent,
     type ColorResolvable,
-    type EmbedData,
     type JSONEncodable,
-    type MessageActionRowComponentBuilder,
     type ModalComponentData,
     type TextInputComponentData
 } from "discord.js";
@@ -22,12 +18,12 @@ export function brBuilder(...frags: string[]) {
     return frags.join("\n");
 }
 
-type ContainerComponents =
-    | Exclude<ContainerBuilder["components"][number], ActionRowBuilder>
-    | ActionRowBuilder<MessageActionRowComponentBuilder>;
+export function createTextDisplay(content: string) {
+    return new TextDisplayBuilder({ content });
+}
 
 interface ContainerProps {
-    components: ContainerComponents[];
+    components: ContainerBuilder["components"];
     color?: ColorResolvable;
     spoiler?: boolean;
 }
@@ -35,15 +31,13 @@ interface ContainerProps {
 export function createContainer(props: ContainerProps) {
     const { components, color, spoiler = false } = props;
 
-    return new ContainerBuilder({
-        components: components.map((c) => c.toJSON()),
-        accent_color: color == null ? undefined : resolveColor(color),
-        spoiler
-    });
-}
+    const res = new ContainerBuilder()
+        .setAccentColor(color == null ? undefined : resolveColor(color))
+        .setSpoiler(spoiler);
 
-export function createTextDisplay(content: string) {
-    return new TextDisplayBuilder({ content });
+    res.spliceComponents(0, 0, ...components);
+
+    return res;
 }
 
 interface TextInputProps extends Partial<Omit<TextInputComponentData, "type" | "id">> {
@@ -51,9 +45,7 @@ interface TextInputProps extends Partial<Omit<TextInputComponentData, "type" | "
 }
 
 export function createTextInput(props: TextInputProps) {
-    const { style = TextInputStyle.Short, required = false, ...rest } = props;
-
-    return new TextInputBuilder({ ...rest, style, required });
+    return new TextInputBuilder({ style: TextInputStyle.Short, required: false, ...props });
 }
 
 interface LabelProps extends Pick<APILabelComponent, "label" | "description"> {
@@ -71,28 +63,7 @@ interface ModalProps extends Omit<ModalComponentData, "components"> {
 }
 
 export function createModal(props: ModalProps) {
-    const { labels, ...rest } = props;
+    const { labels, customId, title } = props;
 
-    return new ModalBuilder({
-        ...rest,
-        components: labels.map((l) => l.toJSON())
-    });
-}
-
-type OmittedEmbedFields = "image" | "thumbnail" | "type" | "video" | "provider";
-
-interface EmbedProps extends Omit<EmbedData, OmittedEmbedFields> {
-    image?: string;
-    thumbnail?: string;
-}
-
-export function createEmbed(props: EmbedProps) {
-    const { title, image, thumbnail, ...rest } = props;
-
-    return new EmbedBuilder({
-        ...rest,
-        title: title || undefined,
-        image: image ? { url: image } : undefined,
-        thumbnail: thumbnail ? { url: thumbnail } : undefined
-    });
+    return new ModalBuilder().setCustomId(customId).setTitle(title).addLabelComponents(labels);
 }
