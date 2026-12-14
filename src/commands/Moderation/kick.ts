@@ -44,6 +44,6 @@ export default class KickCommand {
             return interaction.reply(res.red(`Não foi possível expulsar ${target}.`));
         }
 
-        await interaction.reply(res.green(`Expulso ${target} por *${reason}*.`));
+        await interaction.reply(res.green(`${member} expulsou ${target} por *${reason}*.`));
     }
 }
