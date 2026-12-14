@@ -6,8 +6,6 @@ export default class GuildMemberAdd {
     @On({ event: Events.GuildMemberAdd })
     async onGuildMemberAdd([member]: ArgsOf<"guildMemberAdd">) {
         const channel = member.guild.systemChannel;
-        await channel?.send(
-            `Seja bem-vindo(a), ${member}! Nosso servidor ainda está em construção, mas esperamos que aproveite!`
-        );
+        await channel?.send(`Seja bem-vindo(a), ${member} ao nosso servidor!`);
     }
 }
