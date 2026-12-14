@@ -44,6 +44,6 @@ export default class BanCommand {
             return interaction.reply(res.red(`Não foi possível banir ${target}.`));
         }
 
-        await interaction.reply(res.green(`Banido ${target} por *${reason}*.`));
+        await interaction.reply(res.green(`${member} baniu ${target} por *${reason}*.`));
     }
 }
