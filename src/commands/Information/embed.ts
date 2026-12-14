@@ -23,7 +23,7 @@ const schema = z
     .refine(({ title, description }) => title || description, { message: "Preencha o título ou a descrição." });
 
 @Discord()
-@Category("Experimental")
+@Category("Information")
 export default class EmbedCommand {
     @Slash({ description: "criar uma mensagem por embed para ser enviada." })
     async embed(interaction: ChatInputCommandInteraction) {
