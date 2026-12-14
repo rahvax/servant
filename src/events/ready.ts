@@ -6,6 +6,6 @@ export default class ReadyEvent {
     async onReady(_: ArgsOf<"ready">, client: Client) {
         await client.clearApplicationCommands();
         await client.initApplicationCommands();
-        console.log(`${client.user?.displayName} online!`);
+        console.log(`${client.user?.displayName} está online!`);
     }
 }
