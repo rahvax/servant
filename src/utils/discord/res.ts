@@ -1,24 +1,47 @@
-import { Colors, MessageFlags, type InteractionReplyOptions } from "discord.js";
-import { createContainer, createTextDisplay } from "./builders.js";
+import { Colors, MessageFlags, type ContainerBuilder } from "discord.js";
+import { createContainer, type ContainerChild } from "./builders.js";
 
-interface ResOptions {
-    ephemeral?: boolean;
+const publicFlags = MessageFlags.IsComponentsV2;
+const privateFlags = [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral] as const;
+
+type PublicFlags = typeof publicFlags;
+type PrivateFlags = typeof privateFlags;
+type ColorName = Uncapitalize<keyof typeof Colors>;
+type Res = Record<ColorName, (content: string) => Reply<PublicFlags>>;
+
+interface Reply<Flags> {
+    flags: Flags;
+    components: [ContainerBuilder];
+    withComponents(...components: ContainerChild[]): Reply<Flags>;
+    private(): Reply<PrivateFlags>;
 }
 
-interface Res {
-    (content: string, options?: ResOptions): InteractionReplyOptions;
+interface ReplyState<Flags> {
+    color: number;
+    children: ContainerChild[];
+    flags: Flags;
 }
 
-export const res = Object.fromEntries(
-    Object.entries(Colors).map(([name, color]) => {
-        const res: Res = (content, options) => ({
-            flags: options?.ephemeral
-                ? MessageFlags.IsComponentsV2 | MessageFlags.Ephemeral
-                : MessageFlags.IsComponentsV2,
+export const res = createRes();
 
-            components: [createContainer({ color, components: [createTextDisplay(content)] })]
-        });
+function createRes(): Res {
+    const entries = Object.entries(Colors).map(([name, color]) => [
+        uncapitalize(name),
+        (content: string) => createReply({ color, children: [content], flags: publicFlags })
+    ]);
 
-        return [name[0].toLowerCase() + name.slice(1), res];
-    })
-) as Record<Uncapitalize<keyof typeof Colors>, Res>;
+    return Object.fromEntries(entries) as Res;
+}
+
+function createReply<Flags>({ color, children, flags }: ReplyState<Flags>): Reply<Flags> {
+    return {
+        flags,
+        components: [createContainer(color, ...children)],
+        withComponents: (...components) => createReply({ color, flags, children: [...children, ...components] }),
+        private: () => createReply({ color, children, flags: privateFlags })
+    };
+}
+
+function uncapitalize(value: string): string {
+    return value.charAt(0).toLowerCase() + value.slice(1);
+}

@@ -1,69 +1,121 @@
 import {
+    ActionRowBuilder,
+    AnyComponentBuilder,
     ContainerBuilder,
     LabelBuilder,
     ModalBuilder,
     resolveColor,
+    SeparatorBuilder,
+    SeparatorComponentData,
     TextDisplayBuilder,
     TextInputBuilder,
     TextInputStyle,
     type APIComponentInLabel,
-    type APILabelComponent,
     type ColorResolvable,
     type JSONEncodable,
-    type ModalComponentData,
+    type LabelComponentData,
+    type TextDisplayComponentData,
     type TextInputComponentData
 } from "discord.js";
 
-export function brBuilder(...frags: string[]) {
-    return frags.join("\n");
-}
+type Optional<T> = T | false | null | undefined;
+type ContainerComponent = ContainerBuilder["components"][number];
+type ModalChild = Optional<string | LabelBuilder | TextDisplayBuilder>;
+type TextDisplayOptions = Pick<TextDisplayComponentData, "id">;
+type TextInputOptions = Partial<Omit<TextInputComponentData, "type" | "customId">>;
+type LabelOptions = Pick<LabelComponentData, "description" | "id">;
+type SeparatorOptions = Pick<SeparatorComponentData, "divider" | "spacing" | "id">;
 
-export function createTextDisplay(content: string) {
-    return new TextDisplayBuilder({ content });
-}
+export type ContainerChild = Optional<string | ContainerComponent>;
 
-interface ContainerProps {
-    components: ContainerBuilder["components"];
-    color?: ColorResolvable;
+interface ContainerOptions {
+    color?: ColorResolvable | null;
     spoiler?: boolean;
+    id?: number;
 }
 
-export function createContainer(props: ContainerProps) {
-    const { components, color, spoiler = false } = props;
+export function brBuilder(...lines: string[]): string {
+    return lines.join("\n");
+}
 
-    const res = new ContainerBuilder()
+export function createTextDisplay(content: string | string[], options: TextDisplayOptions = {}): TextDisplayBuilder {
+    const text = Array.isArray(content) ? brBuilder(...content) : content;
+
+    return new TextDisplayBuilder({ ...options, content: text });
+}
+
+export function createContainer(
+    options: ColorResolvable | ContainerOptions | null,
+    ...children: ContainerChild[]
+): ContainerBuilder {
+    const resolved: ContainerOptions = isContainerOptions(options) ? options : { color: options };
+
+    const { color, spoiler = false, id } = resolved;
+
+    const components = children.filter(isPresent).map((child) => resolveChild(child));
+
+    const container = new ContainerBuilder()
         .setAccentColor(color == null ? undefined : resolveColor(color))
         .setSpoiler(spoiler);
 
-    res.spliceComponents(0, 0, ...components);
+    if (id !== undefined) {
+        container.setId(id);
+    }
 
-    return res;
+    container.spliceComponents(0, 0, ...components);
+
+    return container;
 }
 
-interface TextInputProps extends Partial<Omit<TextInputComponentData, "type" | "id">> {
-    customId: string;
+export function createTextInput(customId: string, options: TextInputOptions = {}): TextInputBuilder {
+    return new TextInputBuilder({
+        style: TextInputStyle.Short,
+        required: false,
+        ...options,
+        customId
+    });
 }
 
-export function createTextInput(props: TextInputProps) {
-    return new TextInputBuilder({ style: TextInputStyle.Short, required: false, ...props });
+export function createLabel(
+    label: string,
+    input: JSONEncodable<APIComponentInLabel>,
+    options: LabelOptions = {}
+): LabelBuilder {
+    return new LabelBuilder({ ...options, label, component: input.toJSON() });
 }
 
-interface LabelProps extends Pick<APILabelComponent, "label" | "description"> {
-    input: JSONEncodable<APIComponentInLabel>;
+export function createModal(customId: string, title: string, ...children: ModalChild[]): ModalBuilder {
+    const modal = new ModalBuilder().setCustomId(customId).setTitle(title);
+    const components = children.filter(isPresent).map((child) => resolveChild(child));
+
+    for (const component of components) {
+        if (component instanceof LabelBuilder) {
+            modal.addLabelComponents(component);
+            continue;
+        }
+
+        modal.addTextDisplayComponents(component);
+    }
+
+    return modal;
 }
 
-export function createLabel(props: LabelProps) {
-    const { input, ...rest } = props;
-
-    return new LabelBuilder({ ...rest, component: input.toJSON() });
+export function createRow<T extends AnyComponentBuilder>(...components: Optional<T>[]): ActionRowBuilder<T> {
+    return new ActionRowBuilder<T>().addComponents(components.filter(isPresent));
 }
 
-interface ModalProps extends Omit<ModalComponentData, "components"> {
-    labels: LabelBuilder[];
+export function createSeparator(options: SeparatorOptions = {}): SeparatorBuilder {
+    return new SeparatorBuilder(options);
 }
 
-export function createModal(props: ModalProps) {
-    const { labels, customId, title } = props;
+function resolveChild<T extends object>(child: string | T): T | TextDisplayBuilder {
+    return typeof child === "string" ? createTextDisplay(child) : child;
+}
 
-    return new ModalBuilder().setCustomId(customId).setTitle(title).addLabelComponents(labels);
+function isPresent<T>(value: T): value is Exclude<T, false | null | undefined> {
+    return value !== false && value !== null && value !== undefined;
+}
+
+function isContainerOptions(value: unknown): value is ContainerOptions {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
 }
