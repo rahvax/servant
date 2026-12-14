@@ -29,7 +29,6 @@
         "start": "node --env-file .env .",
         "build": "npm run build:clean && npm run build:compile",
         "build:start": "npm run build && npm run start",
-        "build:start:nodb": "npm run build ; npm run start",
         "build:clean": "rimraf dist/",
         "build:compile": "tsc",
         "dev": "tsx --env-file .env src/index.ts",
