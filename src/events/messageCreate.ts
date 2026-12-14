@@ -13,7 +13,10 @@ export default class MessageCreateEvent {
             const embed = new EmbedBuilder({
                 title: "Sobre Mim",
                 description:
-                    "Sou um bot de moderação do servidor feito pelos membros. Minha função é servir de forma simples e diretaas necessidades do grupo. Participe do meu desenvolvimento pelo meu [Github](https://github.com/alfhgp/servant)."
+                    "Sou um bot de moderação do servidor feito pelos membros. Minha função é servir de forma simples e diretaas necessidades do grupo. Participe do meu desenvolvimento pelo meu [Github](https://github.com/alfhgp/servant).",
+                thumbnail: {
+                    url: "https://cdn.discordapp.com/avatars/1244634190046298183/65b0976e043082241ca426bdf4d683a8.webp"
+                }
             });
             return message.reply({ embeds: [embed] });
         }
