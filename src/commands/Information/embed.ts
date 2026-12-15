@@ -97,7 +97,6 @@ export class EmbedCommand {
         };
 
         const { data, error } = embedSchema.safeParse(input);
-
         if (data) {
             const { title, description, color } = data;
 
@@ -122,9 +121,7 @@ export class EmbedCommand {
         };
 
         const reply = error ? invalidFormReply(error) : res.green("Embed enviada com sucesso.");
-
         await (interaction.isFromMessage() ? interaction.update(reply) : interaction.reply(reply.private()));
-
         const message = await interaction.fetchReply();
         if (error) {
             inputs.set(message.id, input);
