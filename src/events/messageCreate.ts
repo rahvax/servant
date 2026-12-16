@@ -9,7 +9,7 @@ export default class MessageCreateEvent {
         if (message.author == message.client.user) return;
 
         /* Responder a uma menção do bot */
-        if (message.mentions.has(message.client.user)) {
+        if (message.mentions.has(message.client.user) && !message.mentions.everyone) {
             const embed = new EmbedBuilder({
                 title: "Sobre Mim",
                 description:
