@@ -10,6 +10,6 @@ export default class AFKCommand {
     async afk(interaction: ChatInputCommandInteraction): Promise<void> {
         const { member } = interaction;
         writeFileSync("afks.txt", `${member?.user.id}`);
-        interaction.editReply(`Você foi colocado em AFK!`);
+        interaction.reply(`Você foi colocado em AFK!`);
     }
 }
