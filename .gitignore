@@ -153,6 +153,8 @@ drizzle.config.js
 drizzle.config.js.map
 
 *.db
+*.txt
+
 # Devenv
 .devenv*
 devenv.local.nix
