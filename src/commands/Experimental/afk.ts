@@ -9,7 +9,7 @@ export default class AFKCommand {
     @Slash({ description: "Apenas um teste rápido da interação" })
     async afk(interaction: ChatInputCommandInteraction): Promise<void> {
         const { member } = interaction;
-        writeFileSync("afks.txt", `${member?.user.id}`);
+        writeFileSync("afks.txt", `${member?.user.id}!id\n`);
         interaction.reply(`Você foi colocado em AFK!`);
     }
 }
