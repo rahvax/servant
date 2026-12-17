@@ -22,7 +22,10 @@ export default class AFKCommand {
         }
 
         if (data.includes(`${id}!id`)) {
-            const upData = data.split("\n");
+            const upData = data
+                .split("\n")
+                .filter((line) => line !== `${id}!id`)
+                .join("\n");
             await writeFile("afks.txt", upData ? `${upData}\n` : "", "utf8");
             await interaction.reply("Removido do modo AFK!");
             return;
