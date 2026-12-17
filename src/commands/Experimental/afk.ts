@@ -15,7 +15,7 @@ export default class AFKCommand {
             data = await readFile("afks.txt", "utf8");
         } catch (error) {
             if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
-                await interaction.reply({ ephemeral: true, content: `Ocorreu um erro: ${String(error)}` });
+                await interaction.reply({ flags: "Ephemeral", content: `Ocorreu um erro: ${String(error)}` });
                 return;
             }
             data = "";
@@ -35,7 +35,7 @@ export default class AFKCommand {
             await appendFile("afks.txt", `${id}!id\n`, "utf8");
             await interaction.reply("Você foi colocado em AFK!");
         } catch (error) {
-            await interaction.reply({ ephemeral: true, content: `Ocorreu um erro: ${String(error)}` });
+            await interaction.reply({ flags: "Ephemeral", content: `Ocorreu um erro: ${String(error)}` });
         }
     }
 }
