@@ -9,7 +9,7 @@ export default class AFKCommand {
     @Slash({ description: "Entrar em modo AFK." })
     async afk(interaction: ChatInputCommandInteraction): Promise<void> {
         const { id } = interaction.user;
-        let data;
+        let data: string;
 
         try {
             data = await readFile("afks.txt", "utf8");
