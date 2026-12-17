@@ -6,7 +6,7 @@ import { appendFile, readFile } from "node:fs/promises";
 @Discord()
 @Category("Experimental")
 export default class AFKCommand {
-    @Slash({ description: "Entrar em modo AFK." })
+    @Slash({ description: "entrar em modo AFK." })
     async afk(interaction: ChatInputCommandInteraction): Promise<void> {
         const { id } = interaction.user;
         let data: string;
@@ -22,7 +22,7 @@ export default class AFKCommand {
         }
 
         if (data.includes(`${id}!id`)) {
-            await interaction.reply("Você já está em AFK!");
+            await interaction.reply("Removido do modo AFK!");
             return;
         }
 
