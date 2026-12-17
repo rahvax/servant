@@ -1,7 +1,7 @@
 import { Discord, Slash } from "discordx";
 import { Category } from "@discordx/utilities";
 import type { ChatInputCommandInteraction } from "discord.js";
-import { appendFile, readFile } from "node:fs/promises";
+import { appendFile, readFile, writeFile } from "node:fs/promises";
 
 @Discord()
 @Category("Experimental")
@@ -22,6 +22,8 @@ export default class AFKCommand {
         }
 
         if (data.includes(`${id}!id`)) {
+            const upData = data.split("\n");
+            await writeFile("afks.txt", upData ? `${upData}\n` : "", "utf8");
             await interaction.reply("Removido do modo AFK!");
             return;
         }
