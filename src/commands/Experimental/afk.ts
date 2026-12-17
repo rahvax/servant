@@ -8,29 +8,29 @@ import { appendFile, readFile } from "node:fs/promises";
 export default class AFKCommand {
     @Slash({ description: "Entrar em modo AFK." })
     async afk(interaction: ChatInputCommandInteraction): Promise<void> {
-        const userId = interaction.user.id;
-        let data: string;
+        const { id } = interaction.user;
+        let data;
 
         try {
             data = await readFile("afks.txt", "utf8");
         } catch (error) {
             if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
-                await interaction.reply(`Não foi possível ler o arquivo: ${String(error)}`);
+                await interaction.reply({ ephemeral: true, content: `Ocorreu um erro: ${String(error)}` });
                 return;
             }
             data = "";
         }
 
-        if (data.includes(`${userId}!id`)) {
+        if (data.includes(`${id}!id`)) {
             await interaction.reply("Você já está em AFK!");
             return;
         }
 
         try {
-            await appendFile("afks.txt", `${userId}!id\n`, "utf8");
+            await appendFile("afks.txt", `${id}!id\n`, "utf8");
             await interaction.reply("Você foi colocado em AFK!");
         } catch (error) {
-            await interaction.reply(`Não foi possível salvar o estado AFK: ${String(error)}`);
+            await interaction.reply({ ephemeral: true, content: `Ocorreu um erro: ${String(error)}` });
         }
     }
 }
