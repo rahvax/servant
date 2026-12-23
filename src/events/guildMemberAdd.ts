@@ -1,4 +1,4 @@
-import { type ArgsOf, Discord, On } from "discordx";
+/*import { type ArgsOf, Discord, On } from "discordx";
 import { Events } from "discord.js";
 
 @Discord()
@@ -9,3 +9,4 @@ export default class GuildMemberAdd {
         await channel?.send(`Seja bem-vindo(a), ${member}, ao nosso servidor!`);
     }
 }
+*/
