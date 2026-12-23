@@ -32,7 +32,7 @@ $ direnv allow
 Depois, instale as dependências:
 
 ```shell
-$ pnpm
+$ npm i
 ```
 
 Então, copie o arquivo `.env.example` para `.env`:
@@ -53,5 +53,5 @@ OWNERS_ID=<id do dono 1>,<id do dono 2>
 Agora, para rodar o bot, basta utilizar o seguinte comando:
 
 ```shell
-$ pnpm dev
+$ npm run build:start
 ```
