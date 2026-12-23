@@ -62,5 +62,11 @@
     },
     "allowScripts": {
         "esbuild@0.28.2": true
-    }
+    },
+    "lint-staged": {
+    "src/**/*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  }
 }
